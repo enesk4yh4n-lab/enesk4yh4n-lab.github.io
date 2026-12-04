@@ -1,0 +1,6 @@
+dist/
+logs/
+__pycache__/
+.venv/
+packaging/*.zip
+packaging/VALIDATION.md
