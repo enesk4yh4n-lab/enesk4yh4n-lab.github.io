@@ -106,8 +106,22 @@ def home():
     page('/', 'Uygulamalar & projeler', 'Film Merkezi ve PDF Otomasyon: uygulamalar, indirme bağlantıları, ekran görüntüleri ve adım adım kurulum rehberleri.', body, 'projects')
 
 
+FILM_SUPPORT_URL = 'https://www.buymeacoffee.com/enesk4yh4n'
+FILM_SUPPORT_IMAGE = (
+    'https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee'
+    '&emoji=%E2%98%95&slug=enesk4yh4n&button_colour=FFDD00&font_colour=000000'
+    '&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff'
+)
+
+
+def film_support_button():
+    return (f'<a href="{e(FILM_SUPPORT_URL)}">'
+            f'<img src="{e(FILM_SUPPORT_IMAGE)}" alt="Film Merkezi’ne destek ol — Buy me a coffee" width="200">'
+            '</a>')
+
+
 def film():
-    body = f'''<section class="page-hero"><div class="container">{crumbs([('Film Merkezi', None)])}<p class="eyebrow">Sinema evinizde</p><h1>TV’nizde keşfedin.<br><em>Kaldığınız yerden devam edin.</em></h1><p class="lead">Ortak film ve dizi araması, Listem ve izleme takibi. Film Merkezi’ni TV’nizin platformuna göre kurun; eklentileri kendiniz seçin.</p><div class="actions">{button('#platformlar', 'TV’niz için sürüm seçin', True)}{button('/film-merkezi/eklentiler/', 'Eklentileri keşfedin')}</div></div></section>
+    body = f'''<section class="page-hero"><div class="container">{crumbs([('Film Merkezi', None)])}<p class="eyebrow">Sinema evinizde</p><h1>TV’nizde keşfedin.<br><em>Kaldığınız yerden devam edin.</em></h1><p class="lead">Ortak film ve dizi araması, Listem ve izleme takibi. Film Merkezi’ni TV’nizin platformuna göre kurun; eklentileri kendiniz seçin.</p><div class="actions">{button('#platformlar', 'TV’niz için sürüm seçin', True)}{button('/film-merkezi/eklentiler/', 'Eklentileri keşfedin')}{film_support_button()}</div></div></section>
 <section class="section" id="platformlar"><div class="container"><div class="section-heading"><h2>TV’nize uygun sürüm</h2><p>Her platformun indirme ve kurulum adımları kendi rehberinde.</p></div><div class="platform-grid">'''
     for key, title, desc, req in [
         ('android', 'Android TV & Google TV', 'TV kumandasına uygun arayüz, ortak arama ve uygulama içinden eklenti yönetimi.', 'Android 6.0 ve üzeri · APK'),
@@ -129,7 +143,7 @@ def platform(key):
     android = key == 'android'
     label = 'Android TV & Google TV' if android else 'Samsung Tizen'
     image = '/assets/images/android-home.png' if android else '/assets/images/tizen/anasayfa.png'
-    body = f'''<section class="page-hero split"><div class="container">{crumbs([('Film Merkezi', '/film-merkezi/'), (label, None)])}<div><p class="eyebrow">Film Merkezi · {e(label)}</p><h1>İndirin. Kurun.<br><em>Keşfetmeye başlayın.</em></h1><p class="lead">{'Android TV ve Google TV’nizde kumandayla rahat kullanım. APK’yı indirin veya Downloader ile TV’nizde kurun.' if android else 'Samsung Tizen TV’nize public WGT dosyasını kurun. İlk açılışı tamamlayıp tercih ettiğiniz eklentileri ekleyin.'}</p><div class="actions">{button(p['download'], 'APK indir' if android else 'Public WGT indir', True)}{button('#kurulum', 'Kurulum adımları')}</div><p class="meta">Sürüm {e(p['version'])} · {'Android 6.0+ (API 23)' if android else 'Tizen 3.0 hedefli; uyumluluk modele ve kaynağa bağlıdır.'}</p></div><div class="hero-shot">{shot(image, label + ' · ana ekran', IMAGE_NOTES['android' if android else 'tizen'], True)}</div></div></section>'''
+    body = f'''<section class="page-hero split"><div class="container">{crumbs([('Film Merkezi', '/film-merkezi/'), (label, None)])}<div><p class="eyebrow">Film Merkezi · {e(label)}</p><h1>İndirin. Kurun.<br><em>Keşfetmeye başlayın.</em></h1><p class="lead">{'Android TV ve Google TV’nizde kumandayla rahat kullanım. APK’yı indirin veya Downloader ile TV’nizde kurun.' if android else 'Samsung Tizen TV’nize public WGT dosyasını kurun. İlk açılışı tamamlayıp tercih ettiğiniz eklentileri ekleyin.'}</p><div class="actions">{button(p['download'], 'APK indir' if android else 'Public WGT indir', True)}{button('#kurulum', 'Kurulum adımları')}{film_support_button() if android else ''}</div><p class="meta">Sürüm {e(p['version'])} · {'Android 6.0+ (API 23)' if android else 'Tizen 3.0 hedefli; uyumluluk modele ve kaynağa bağlıdır.'}</p></div><div class="hero-shot">{shot(image, label + ' · ana ekran', IMAGE_NOTES['android' if android else 'tizen'], True)}</div></div></section>'''
     content = '<nav class="section-nav" aria-label="Bu sayfada"><a href="#kurulum">Kurulum</a><a href="#ilk-acilis">İlk açılış</a><a href="#kullanim">Kullanım</a><a href="#guncelleme">Güncelleme</a><a href="#sorun-giderme">Sorun giderme</a></nav>'
     if android:
         content += f'''<h2 id="kurulum">TV’ye nasıl kurulur?</h2><h3>Downloader ile kurulum</h3><ol><li>TV mağazasından <a href="https://play.google.com/store/apps/details?id=com.esaba.downloader">Downloader by AFTVnews</a> uygulamasını yükleyin.</li><li>Downloader’a <strong>8177790</strong> kodunu yazıp <strong>Go</strong> seçeneğine basın. Güncel sürüm sayfası açılır.</li><li><strong>Assets</strong> bölümünden <code>Film-Merkezi-Android-TV</code> ile başlayan <code>.apk</code> dosyasını seçin.</li><li>Android izin isterse Downloader’a uygulama yükleme izni verin. Kurulum ekranında <strong>Yükle</strong> seçeneğini onaylayın.</li></ol><h3>APK’yı aktararak kurulum</h3><p><a href="{e(p['download'])}">APK dosyasını indirin</a>, TV’nize aktarın ve dosya yöneticisinden açın. Android’in kurulum ve izin ekranlarını tamamlayın.</p><h2 id="ilk-acilis">İlk açılış ve eklentiler</h2><ol><li>Kurulum sihirbazı eklenti depolarını arar. Listeden Film Merkezi eklenti deposunu seçin.</li><li>Gösterilen yayıncıyı doğrulayın ve katalog tercihlerinizi belirleyin.</li><li><strong>Yükle</strong> seçeneğiyle seçili uyumlu paketleri kurun. Paketler doğrulandıktan sonra uygulama yeniden açılır.</li></ol><p>Depo eklemeyi atlarsanız <strong>Seçenekler → Güncelleme Merkezi</strong> üzerinden daha sonra ekleyebilirsiniz. <a href="/film-merkezi/eklentiler/#android">Android eklenti rehberine bakın.</a></p>'''
