@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2026-12-04T19:48:35.389609+00:00",
+  "checkedAt": "2026-12-30T10:07:08.054521+00:00",
   "projects": {
     "android": {
       "repo": "Film-Merkezi-AndroidTV-GoogleTV",
-      "version": "0.13.7",
-      "download": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/download/v0.13.7/Film-Merkezi-Android-TV-0.13.7.apk",
-      "filename": "Film-Merkezi-Android-TV-0.13.7.apk",
-      "release": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/tag/v0.13.7",
+      "version": "2.1.0",
+      "download": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/download/v2.1.0/Film-Merkezi-Android-TV-2.1.0.apk",
+      "filename": "Film-Merkezi-Android-TV-2.1.0.apk",
+      "release": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/tag/v2.1.0",
       "releases": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases",
       "source": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV"
     },
     "tizen": {
       "repo": "TizenTV-Film-Merkezi",
-      "version": "2.0.3",
-      "download": "https://github.com/enesk4yh4n-lab/TizenTV-Film-Merkezi/releases/download/v2.0.3/Film-Merkezi-TV-2.0.3-public.wgt",
-      "filename": "Film-Merkezi-TV-2.0.3-public.wgt",
-      "release": "https://github.com/enesk4yh4n-lab/TizenTV-Film-Merkezi/releases/tag/v2.0.3",
+      "version": "3.0.0",
+      "download": "https://github.com/enesk4yh4n-lab/TizenTV-Film-Merkezi/releases/download/v3.0.0/Film-Merkezi-TV-3.0.0-public.wgt",
+      "filename": "Film-Merkezi-TV-3.0.0-public.wgt",
+      "release": "https://github.com/enesk4yh4n-lab/TizenTV-Film-Merkezi/releases/tag/v3.0.0",
       "releases": "https://github.com/enesk4yh4n-lab/TizenTV-Film-Merkezi/releases",
       "source": "https://github.com/enesk4yh4n-lab/TizenTV-Film-Merkezi"
     },
@@ -33,899 +33,425 @@
     "android": {
       "source": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler",
       "index": "https://raw.githubusercontent.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler/main/filmmerkezi-android-repository.json",
-      "revision": 102,
+      "revision": 107,
       "packages": [
         {
           "id": "p002",
-          "name": "P002 · PuhuTV",
+          "name": "P002",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
-        },
-        {
-          "id": "r002",
-          "name": "R002 · PuhuTV kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p003",
-          "name": "P003 · NOW",
+          "name": "P003",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
-        },
-        {
-          "id": "r003",
-          "name": "R003 · NOW kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
-        },
-        {
-          "id": "p004",
-          "name": "P004 · Filmci Baba",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
-        },
-        {
-          "id": "r004",
-          "name": "R004 · Filmci Baba kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p005",
-          "name": "P005 · Star TV",
+          "name": "P005",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
-        },
-        {
-          "id": "r005",
-          "name": "R005 · Star TV kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 38
-        },
-        {
-          "id": "p002",
-          "name": "P002 · PuhuTV",
-          "type": "site",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r002",
-          "name": "R002 · PuhuTV kaynakları",
-          "type": "resolver",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p003",
-          "name": "P003 · NOW",
-          "type": "site",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r003",
-          "name": "R003 · NOW kaynakları",
-          "type": "resolver",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p004",
-          "name": "P004 · Filmci Baba",
-          "type": "site",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r004",
-          "name": "R004 · Filmci Baba kaynakları",
-          "type": "resolver",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p005",
-          "name": "P005 · Star TV",
-          "type": "site",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r005",
-          "name": "R005 · Star TV kaynakları",
-          "type": "resolver",
-          "version": "1.1.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p006",
-          "name": "P006 · DDizi",
+          "name": "P006",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r006",
-          "name": "R006 · DDizi kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p007",
-          "name": "P007 · DiziBoxum",
+          "name": "P007",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r007",
-          "name": "R007 · DiziBoxum kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p008",
-          "name": "P008 · Dizigom",
+          "name": "P008",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r008",
-          "name": "R008 · Dizigom kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p009",
-          "name": "P009 · HDFilmDelisi",
+          "name": "P009",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r009",
-          "name": "R009 · HDFilmDelisi kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.1",
+          "minAppVersionCode": 48
         },
         {
           "id": "p011",
-          "name": "P011 · FullHDFilmizlesene",
+          "name": "P011",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r011",
-          "name": "R011 · FullHDFilmizlesene kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p012",
-          "name": "P012 · TRDiziİzle",
+          "name": "P012",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r012",
-          "name": "R012 · TRDiziİzle kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.1",
+          "minAppVersionCode": 48
         },
         {
           "id": "p013",
-          "name": "P013 · Film İzle Babam",
+          "name": "P013",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r013",
-          "name": "R013 · Film İzle Babam kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p014",
-          "name": "P014 · Film İzle Hell",
+          "name": "P014",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r014",
-          "name": "R014 · Film İzle Hell kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p015",
-          "name": "P015 · Filmi Full İzle",
+          "name": "P015",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r015",
-          "name": "R015 · Filmi Full İzle kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p016",
-          "name": "P016 · NadirFilm",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r016",
-          "name": "R016 · NadirFilm kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p017",
-          "name": "P017 · Avşar Film",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r017",
-          "name": "R017 · Avşar Film kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p018",
-          "name": "P018 · LiderFilm",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r018",
-          "name": "R018 · LiderFilm kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p019",
-          "name": "P019 · HDFilmCehennemi 2",
+          "name": "P019",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "r019",
-          "name": "R019 · HDFilmCehennemi 2 kaynakları",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 39
-        },
-        {
-          "id": "p004",
-          "name": "P004 · Filmci Baba",
-          "type": "site",
-          "version": "1.2.0",
-          "minAppVersionCode": 40
-        },
-        {
-          "id": "p007",
-          "name": "P007 · DiziBoxum",
-          "type": "site",
-          "version": "1.1.0",
-          "minAppVersionCode": 40
-        },
-        {
-          "id": "p003",
-          "name": "P003 · NOW",
-          "type": "site",
-          "version": "1.1.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p004",
-          "name": "P004 · Filmci Baba",
-          "type": "site",
-          "version": "1.2.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p006",
-          "name": "P006 · DDizi",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p007",
-          "name": "P007 · DiziBoxum",
-          "type": "site",
-          "version": "1.1.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p008",
-          "name": "P008 · Dizigom",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p009",
-          "name": "P009 · HDFilmDelisi",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p011",
-          "name": "P011 · FullHDFilmizlesene",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p012",
-          "name": "P012 · TRDiziİzle",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p013",
-          "name": "P013 · Film İzle Babam",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p014",
-          "name": "P014 · Film İzle Hell",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p015",
-          "name": "P015 · Filmi Full İzle",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p016",
-          "name": "P016 · NadirFilm",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p017",
-          "name": "P017 · Avşar Film",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p018",
-          "name": "P018 · LiderFilm",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p019",
-          "name": "P019 · HDFilmCehennemi 2",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p006",
-          "name": "P006 · DDizi",
-          "type": "site",
-          "version": "1.0.2",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "r020",
-          "name": "R020",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 44
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p020",
           "name": "P020",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "r020",
-          "name": "R020",
-          "type": "resolver",
-          "version": "1.0.1",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "p020",
-          "name": "P020",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "r020",
-          "name": "R020",
-          "type": "resolver",
-          "version": "1.0.2",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "p020",
-          "name": "P020",
-          "type": "site",
-          "version": "1.0.2",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "r020",
-          "name": "R020",
-          "type": "resolver",
-          "version": "1.0.3",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "p020",
-          "name": "P020",
-          "type": "site",
-          "version": "1.0.3",
-          "minAppVersionCode": 44
-        },
-        {
-          "id": "r021",
-          "name": "R021",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 45
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         },
         {
           "id": "p021",
           "name": "P021",
           "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 45
-        },
-        {
-          "id": "r022",
-          "name": "R022",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersionCode": 45
-        },
-        {
-          "id": "p022",
-          "name": "P022",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersionCode": 45
-        },
-        {
-          "id": "p021",
-          "name": "P021",
-          "type": "site",
-          "version": "1.0.2",
-          "minAppVersionCode": 46
-        },
-        {
-          "id": "p008",
-          "name": "P008 · Dizigom",
-          "type": "site",
-          "version": "1.0.2",
-          "minAppVersionCode": 41
-        },
-        {
-          "id": "p022",
-          "name": "P022",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersionCode": 45
+          "version": "2.0.0",
+          "minAppVersionCode": 47
         }
       ]
     },
     "tizen": {
       "source": "https://github.com/enesk4yh4n-lab/Film-Merkezi-Eklentiler",
       "index": "https://raw.githubusercontent.com/enesk4yh4n-lab/Film-Merkezi-Eklentiler/main/filmmerkezi-repository.json",
-      "revision": 179,
+      "revision": 314,
       "packages": [
         {
           "id": "r002",
           "name": "R002",
           "type": "resolver",
-          "version": "1.0.7",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "Public watch-asset resolver for P002"
-        },
-        {
-          "id": "r005",
-          "name": "R005",
-          "type": "resolver",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.0.0",
-          "description": "Public full-episode HLS resolver for P005"
-        },
-        {
-          "id": "p006",
-          "name": "P006",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.0",
-          "minCoreVersion": "2.0.0",
-          "description": "Series catalog, seasons and episode adapter"
-        },
-        {
-          "id": "p002",
-          "name": "P002",
-          "type": "site",
-          "version": "2.0.2",
-          "minAppVersion": "2.0.0",
-          "minCoreVersion": "2.1.4",
-          "description": "P002 public catalog adapter"
-        },
-        {
-          "id": "p003",
-          "name": "P003",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.0",
-          "minCoreVersion": "2.0.2",
-          "description": "Series and full episode catalog adapter"
-        },
-        {
-          "id": "p005",
-          "name": "P005",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.0",
-          "minCoreVersion": "2.0.2",
-          "description": "Series catalog and full episodes"
-        },
-        {
-          "id": "p007",
-          "name": "P007",
-          "type": "site",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Series catalog, search, seasons and episodes"
-        },
-        {
-          "id": "p004",
-          "name": "P004",
-          "type": "site",
-          "version": "1.0.3",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Movie and series catalog adapter"
-        },
-        {
-          "id": "r009",
-          "name": "R009",
-          "type": "resolver",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Active player data and HLS media adapter"
-        },
-        {
-          "id": "p009",
-          "name": "P009",
-          "type": "site",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Film and series catalog with genuine seasons"
-        },
-        {
-          "id": "p012",
-          "name": "P012",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Series catalog, search and actual ordered episodes"
         },
         {
           "id": "r003",
           "name": "R003",
           "type": "resolver",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.10",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "Full episode HLS resolver for P003"
         },
         {
-          "id": "r004",
-          "name": "R004",
+          "id": "r005",
+          "name": "R005",
           "type": "resolver",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Hotstream media resolver for P004"
-        },
-        {
-          "id": "r007",
-          "name": "R007",
-          "type": "resolver",
-          "version": "1.0.6",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Active player metadata, HLS, audio and subtitle adapter"
-        },
-        {
-          "id": "r014",
-          "name": "R014",
-          "type": "resolver",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Package-scoped active media adapter"
-        },
-        {
-          "id": "p011",
-          "name": "P011",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.2",
-          "minCoreVersion": "2.1.10",
-          "description": "Film catalog adapter"
-        },
-        {
-          "id": "r011",
-          "name": "R011",
-          "type": "resolver",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.2",
-          "minCoreVersion": "2.1.10",
-          "description": "Package-owned media and subtitle adapter"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Public full-episode HLS resolver for P005"
         },
         {
           "id": "r006",
           "name": "R006",
           "type": "resolver",
-          "version": "1.0.4",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "Multiple media sources and language alternatives for P006"
+        },
+        {
+          "id": "r007",
+          "name": "R007",
+          "type": "resolver",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Active player metadata, HLS, audio and subtitle adapter"
+        },
+        {
+          "id": "r009",
+          "name": "R009",
+          "type": "resolver",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Active player data and HLS media adapter"
         },
         {
           "id": "r012",
           "name": "R012",
           "type": "resolver",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.2",
-          "minCoreVersion": "2.1.10",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "Active JW HLS and session-scoped fragmented MP4 adapter"
         },
         {
-          "id": "r013",
-          "name": "R013",
+          "id": "r014",
+          "name": "R014",
           "type": "resolver",
-          "version": "1.0.3",
-          "minAppVersion": "2.0.2",
-          "minCoreVersion": "2.1.10",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "Package-scoped active media adapter"
         },
         {
           "id": "r019",
           "name": "R019",
           "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.3",
-          "minCoreVersion": "2.1.10",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "VIP and Moly media adapters"
         },
         {
-          "id": "r015",
-          "name": "R015",
+          "id": "r024",
+          "name": "R024",
           "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.2",
-          "minCoreVersion": "2.1.10",
-          "description": "Film source menu, embed and media adapters"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Broadcaster-selected Dailymotion source resolver"
         },
         {
-          "id": "p015",
-          "name": "P015",
+          "id": "p002",
+          "name": "P002",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Movie catalog, search, filters and details"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "P002 public catalog adapter"
         },
         {
-          "id": "r016",
-          "name": "R016",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.2",
-          "minCoreVersion": "2.1.10",
-          "description": "Film source menu, embed and media adapters"
-        },
-        {
-          "id": "r017",
-          "name": "R017",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Official film and episode player"
-        },
-        {
-          "id": "r018",
-          "name": "R018",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.10",
-          "description": "Film HLS proxy and series PlayerJS adapter"
-        },
-        {
-          "id": "r008",
-          "name": "R008",
-          "type": "resolver",
-          "version": "1.0.4",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.10",
-          "description": "Active player and HLS media adapter"
-        },
-        {
-          "id": "p008",
-          "name": "P008",
+          "id": "p003",
+          "name": "P003",
           "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Catalog, search, seasons and anime lists"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Series and full episode catalog adapter"
         },
         {
-          "id": "p016",
-          "name": "P016",
+          "id": "p005",
+          "name": "P005",
           "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Movie catalog, search, filters and details"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Series catalog and full episodes"
         },
         {
-          "id": "p017",
-          "name": "P017",
+          "id": "p006",
+          "name": "P006",
           "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Official film and series catalog with seasons and episodes"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Series catalog, seasons and episode adapter"
         },
         {
-          "id": "p018",
-          "name": "P018",
+          "id": "p009",
+          "name": "P009",
           "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.10",
-          "description": "Film and series catalog with source-backed seasons"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Film and series catalog with genuine seasons"
         },
         {
-          "id": "r020",
-          "name": "R020",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Playback source resolver"
+          "id": "p011",
+          "name": "P011",
+          "type": "site",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Film catalog adapter"
+        },
+        {
+          "id": "p012",
+          "name": "P012",
+          "type": "site",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Series catalog, search and actual ordered episodes"
         },
         {
           "id": "p020",
           "name": "P020",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.10",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
           "description": "Catalog, search and episode lists"
         },
         {
-          "id": "r021",
-          "name": "R021",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
-          "description": "Playback source resolver"
-        },
-        {
-          "id": "r022",
-          "name": "R022",
-          "type": "resolver",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.3",
-          "minCoreVersion": "2.1.15",
-          "description": "Public video source resolver"
-        },
-        {
-          "id": "p022",
-          "name": "P022",
+          "id": "p024",
+          "name": "P024",
           "type": "site",
-          "version": "1.0.0",
-          "minAppVersion": "2.0.3",
-          "minCoreVersion": "2.1.15",
-          "description": "Catalog, search, seasons and episodes"
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Broadcaster series directory and full episode archive"
         },
         {
-          "id": "p013",
-          "name": "P013",
+          "id": "p008",
+          "name": "P008",
           "type": "site",
-          "version": "1.0.3",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Catalog, search, genuine detail and episodes"
-        },
-        {
-          "id": "p014",
-          "name": "P014",
-          "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.8",
-          "description": "Catalog, search, genuine detail and episodes"
-        },
-        {
-          "id": "p019",
-          "name": "P019",
-          "type": "site",
-          "version": "1.0.2",
-          "minAppVersion": "2.0.3",
-          "minCoreVersion": "2.1.10",
-          "description": "Film and series catalog, search and episodes"
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.0",
+          "description": "Catalog, search, seasons and anime lists"
         },
         {
           "id": "p021",
           "name": "P021",
           "type": "site",
-          "version": "1.0.1",
-          "minAppVersion": "2.0.1",
-          "minCoreVersion": "2.1.15",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.0",
           "description": "Catalog, search and episode lists"
+        },
+        {
+          "id": "l002",
+          "name": "L002",
+          "type": "resolver",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.3",
+          "description": "SelcukSports live stream resolver"
+        },
+        {
+          "id": "c002",
+          "name": "C002",
+          "type": "site",
+          "version": "3.0.0",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.3",
+          "description": "Live channels and sports schedule with automatic gateway discovery"
+        },
+        {
+          "id": "r015",
+          "name": "R015",
+          "type": "resolver",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Film source menu, embed and media adapters"
+        },
+        {
+          "id": "r021",
+          "name": "R021",
+          "type": "resolver",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Playback source resolver"
+        },
+        {
+          "id": "p007",
+          "name": "P007",
+          "type": "site",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.4.0",
+          "description": "Series catalog, search, seasons and episodes"
+        },
+        {
+          "id": "p015",
+          "name": "P015",
+          "type": "site",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.4.0",
+          "description": "Movie catalog, search, filters and details"
+        },
+        {
+          "id": "p019",
+          "name": "P019",
+          "type": "site",
+          "version": "3.0.2",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.4.0",
+          "description": "Film and series catalog, search and episodes"
+        },
+        {
+          "id": "r008",
+          "name": "R008",
+          "type": "resolver",
+          "version": "3.0.2",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Active player and HLS media adapter"
+        },
+        {
+          "id": "r011",
+          "name": "R011",
+          "type": "resolver",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Package-owned media and subtitle adapter"
+        },
+        {
+          "id": "r020",
+          "name": "R020",
+          "type": "resolver",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.4.1",
+          "description": "Playback source resolver"
+        },
+        {
+          "id": "l001",
+          "name": "L001",
+          "type": "resolver",
+          "version": "3.0.2",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.1",
+          "description": "Public live HLS player data resolver for C001"
+        },
+        {
+          "id": "c001",
+          "name": "C001",
+          "type": "site",
+          "version": "3.0.2",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.1",
+          "description": "Live channel and sporting event catalog adapter"
+        },
+        {
+          "id": "p014",
+          "name": "P014",
+          "type": "site",
+          "version": "3.0.4",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.4.0",
+          "description": "Catalog, search, genuine detail and episodes"
         }
       ]
     }

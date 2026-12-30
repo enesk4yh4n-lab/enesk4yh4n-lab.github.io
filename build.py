@@ -60,7 +60,7 @@ def header(active):
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="/" aria-label="enesk4yh4n-lab ana sayfa"><span class="brand-mark" aria-hidden="true">ek.</span><span>enesk4yh4n<span style="color:var(--muted)">-lab</span></span></a>
 <button class="menu-toggle" data-menu aria-expanded="false" aria-controls="main-nav">Menü</button>
-<nav class="main-nav" id="main-nav" aria-label="Ana gezinme">{nav('/#projeler', 'Projeler', 'projects')}{nav('/rehberler/', 'Rehberler', 'guides')}{nav('/hakkinda/', 'Hakkında', 'about')}{nav('/destek/', 'Destek', 'support')}<a class="nav-github" href="{GITHUB}">GitHub</a></nav>
+<nav class="main-nav" id="main-nav" aria-label="Ana gezinme">{nav('/', 'Ana Sayfa', 'home')}{nav('/film-merkezi/', 'Film Merkezi', 'film')}{nav('/pdf-otomasyon/', 'PDF Otomasyon', 'pdf')}{nav('/hakkinda/', 'Hakkında', 'about')}{nav('/destek/', 'Destek', 'support')}<a class="nav-github" href="{GITHUB}">GitHub</a></nav>
 </div></header>'''
 
 
@@ -69,6 +69,24 @@ def page(path, title, description, body, active='', noindex=False):
     if path == '/404.html':
         destination = OUT / '404.html'
     destination.parent.mkdir(parents=True, exist_ok=True)
+    project_nav = ''
+    if path == '/':
+        active = 'home'
+    if path.startswith('/film-merkezi/'):
+        active = 'film'
+        links = [('/film-merkezi/', 'Tanıtım'), ('/film-merkezi/android/', 'Android kurulumu'), ('/film-merkezi/tizen/', 'Tizen kurulumu'), ('/film-merkezi/eklentiler/', 'Eklentiler'), ('/destek/#android', 'Yardım')]
+    elif path.startswith('/pdf-otomasyon/'):
+        active = 'pdf'
+        links = [('/pdf-otomasyon/', 'Tanıtım ve indirme'), ('/pdf-otomasyon/#kurulum', 'Kurulum'), ('/pdf-otomasyon/kilavuz/', 'Kullanım kılavuzu'), ('/destek/#pdf', 'Yardım')]
+    else:
+        links = []
+    if links:
+        project_nav = '<nav class="project-nav container" aria-label="Proje menüsü">' + ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == path else '') + f'>{label}</a>' for url, label in links) + '</nav>'
+    support_footer = (f'<aside class="container support-footer" aria-label="Destek olun">'
+                      f'<div><h2>Destek olmak ister misiniz?</h2>{film_support_button()}</div>'
+                      f'<a href="{e(FILM_SUPPORT_URL)}" target="_blank" rel="noopener noreferrer">'
+                      '<img src="/assets/images/destekfilmmerkezi-qr.png" width="160" height="160" '
+                      'alt="destekfilmmerkezi Buy Me a Coffee QR kodu" loading="lazy"></a></aside>') if not noindex else ''
     text = f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | enesk4yh4n-lab</title><meta name="description" content="{e(description)}">
@@ -76,7 +94,7 @@ def page(path, title, description, body, active='', noindex=False):
 <meta property="og:title" content="{e(title)} | enesk4yh4n-lab"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/assets/social.png"><meta property="og:image:alt" content="enesk4yh4n-lab — Film Merkezi ve PDF Otomasyon"><meta name="twitter:card" content="summary_large_image">
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
-</head><body>{header(active)}<main id="content">{body}</main>
+</head><body>{header(active)}{project_nav}<main id="content">{body}</main>{support_footer}
 <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="/">enesk4yh4n-lab</a><p>Projeler, indirmeler ve kullanım rehberleri.</p><p>© {CHECKED.year} enesk4yh4n-lab</p></div><nav class="footer-links" aria-label="Alt gezinme"><a href="/film-merkezi/">Film Merkezi</a><a href="/pdf-otomasyon/">PDF Otomasyon</a><a href="/destek/">Destek</a><a href="/gizlilik/">Gizlilik</a><a href="{GITHUB}">GitHub</a></nav></div></footer>
 <dialog id="lightbox" class="lightbox" aria-label="Ekran görüntüsü"><button type="button" autofocus>Kapat</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
 </body></html>'''
@@ -89,12 +107,25 @@ def feature(kind, title, description):
     return f'<article class="feature">{icon(kind)}<h3>{e(title)}</h3><p>{e(description)}</p></article>'
 
 
+def home_downloads():
+    cards = ''
+    for key, title, platform, url in [
+        ('android', 'Film Merkezi', 'Android TV, Google TV ve telefon', '/film-merkezi/android/'),
+        ('tizen', 'Film Merkezi', 'Samsung Tizen TV', '/film-merkezi/tizen/'),
+        ('pdf', 'PDF Otomasyon', 'Windows 10 / 11 · 64 bit', '/pdf-otomasyon/'),
+    ]:
+        project = PROJECTS[key]
+        label = {'android': 'Android için indir', 'tizen': 'Tizen için indir', 'pdf': 'Windows için indir'}[key]
+        cards += f'<article class="download-card"><p class="eyebrow">{platform}</p><h3>{title}</h3><p class="meta">Sürüm {e(project["version"])} · {e(Path(project["filename"]).suffix.upper().lstrip("."))}</p>{button(project["download"], label, True)}<a class="text-link" href="{url}#kurulum">Kurulum kılavuzu</a><a class="coffee-link" href="{e(FILM_SUPPORT_URL)}" aria-label="{e(title)} için destek ol — Buy Me a Coffee">☕ Buy Me a Coffee</a></article>'
+    return '<section class="section quick-downloads"><div class="container"><div class="section-heading"><h2>Uygulamanızı indirin</h2><p>Cihazınıza uygun sürümü seçin.</p></div><div class="download-grid">' + cards + '</div></div></section>'
+
+
 def home():
     body = '''<section class="hero"><div class="container"><p class="eyebrow">enesk4yh4n-lab</p><div class="hero-top"><div><h1>Uygulamalar<br><em>ve projeler.</em></h1><p class="lead">Farklı alanlar ve platformlar için geliştirdiğimiz projeleri keşfedin. Her projenin indirme bağlantılarına, kurulum adımlarına ve kullanım rehberine kendi sayfasından ulaşın.</p></div><aside class="hero-aside"><strong>Projenizi seçin.</strong>Özellikler, ekran görüntüleri ve rehberler her projenin kendi sayfasında.</aside></div></div></section>
 <section class="section" id="projeler"><div class="container"><div class="section-heading"><h2>Projelerimiz</h2><p>Size uygun uygulamayı seçin. Gerisini adım adım anlatalım.</p></div><div class="projects">
-<article class="project-card"><div class="project-preview"><a href="/film-merkezi/" aria-label="Film Merkezi’ni keşfet"><img src="/assets/images/android-home.png" alt="Film Merkezi’nin önceki Android sürümünde katalog görünümü" width="1280" height="720" fetchpriority="high"></a></div><div class="project-info"><div class="project-top"><img class="app-icon" src="/assets/images/film-icon.png" alt="" width="48" height="48"><div><h3>Film Merkezi</h3><p class="subtle">Sinema evinizde.</p></div></div><p>Film ve dizi kataloglarını tek yerde keşfedin. Listelerinizi oluşturun, kaldığınız yerden devam edin ve TV kumandanızla rahatça gezinin.</p><div class="tags"><span class="tag">Android TV &amp; Google TV</span><span class="tag">Samsung Tizen</span></div><div class="actions">''' + button('/film-merkezi/', 'Projeyi keşfet', True) + button('/film-merkezi/eklentiler/', 'Eklentiler') + '''</div></div></article>
+<article class="project-card"><div class="project-preview"><a href="/film-merkezi/" aria-label="Film Merkezi’ni keşfet"><img src="/assets/images/android-home.png" alt="Film Merkezi Android 2.1.0 katalog görünümü" width="1280" height="720" fetchpriority="high"></a></div><div class="project-info"><div class="project-top"><img class="app-icon" src="/assets/images/film-icon.png" alt="" width="48" height="48"><div><h3>Film Merkezi</h3><p class="subtle">Sinema evinizde.</p></div></div><p>Film ve dizi kataloglarını tek yerde keşfedin. Listelerinizi oluşturun, kaldığınız yerden devam edin ve kumanda veya dokunmatik ekranla gezinin.</p><div class="tags"><span class="tag">Android TV, Google TV ve telefon</span><span class="tag">Samsung Tizen</span></div><div class="actions">''' + button('/film-merkezi/', 'Projeyi keşfet', True) + button('/film-merkezi/eklentiler/', 'Eklentiler') + '''</div></div></article>
 <article class="project-card"><div class="project-preview pdf-preview"><a href="/pdf-otomasyon/" aria-label="PDF Otomasyon’u keşfet"><img src="/assets/images/pdf/01_rename_preview.png" alt="PDF Otomasyon’da örnek belge ve dosya adı önizlemesi" width="1600" height="980" fetchpriority="high"></a></div><div class="project-info"><div class="project-top"><img class="app-icon" src="/assets/images/pdf/app-icon.png" alt="" width="48" height="48"><div><h3>PDF Otomasyon</h3><p class="subtle">Daha düzenli belgeler, daha az tekrar.</p></div></div><p>Belgenin içinden dosya adı üretin. PDF’lerinizi bölün, birleştirin ve ortak metne göre gruplayın. İşlemden önce sonucu görün.</p><div class="tags"><span class="tag">Windows 10 / 11</span><span class="tag">64 bit</span><span class="tag">Yerel belge işleme</span></div><div class="actions">''' + button('/pdf-otomasyon/', 'Projeyi keşfet', True) + button('/pdf-otomasyon/kilavuz/', 'Kullanım rehberi') + '''</div></div></article>
-</div><p class="screenshot-note">Görüntüler uygulamalardan alınmıştır. Film Merkezi görseli önceki bir sürüme aittir; ayrıntılar proje sayfasında yer alır.</p></div></section>
+</div><p class="screenshot-note">Görüntüler uygulamalardan alınmıştır. Android görseli 2.1.0 sürümündendir. Tizen görsellerinin sürüm bilgileri kendi sayfasında yer alır.</p></div></section>
 <section class="section"><div class="container"><div class="section-heading"><h2>Nereden başlamalı?</h2><a class="text-link" href="/rehberler/">Tüm rehberler</a></div><div class="guide-grid">'''
     for kind, title, text, url in [
         ('tv', 'TV’nize kurun', 'Android TV, Google TV veya Samsung Tizen. TV’nize uygun adımlarla başlayın.', '/film-merkezi/#platformlar'),
@@ -103,20 +134,17 @@ def home():
     ]:
         body += f'<a class="guide-card" href="{url}">{icon(kind)}<h3>{title}</h3><p>{text}</p></a>'
     body += '''</div></div></section><section class="section"><div class="container"><div class="about-strip"><div><p class="eyebrow">enesk4yh4n-lab</p><h2>Fikirden uygulamaya.<br>Birlikte, adım adım.</h2></div><div><p>Bu sayfa, geliştirdiğimiz uygulamaların ortak buluşma noktası. Projeleri tanımak, kurulumunu yapmak ve kullanırken yardım almak için buradasınız.</p><a class="text-link" href="/hakkinda/">Projelerin arkasında</a><span aria-hidden="true"> · </span><a class="text-link" href="/destek/">Bir sorunuz mu var?</a></div></div></div></section>'''
+    body = body.replace('<section class="section" id="projeler">', home_downloads() + '<section class="section" id="projeler">', 1)
     page('/', 'Uygulamalar & projeler', 'Film Merkezi ve PDF Otomasyon: uygulamalar, indirme bağlantıları, ekran görüntüleri ve adım adım kurulum rehberleri.', body, 'projects')
 
 
-FILM_SUPPORT_URL = 'https://www.buymeacoffee.com/enesk4yh4n'
-FILM_SUPPORT_IMAGE = (
-    'https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee'
-    '&emoji=%E2%98%95&slug=enesk4yh4n&button_colour=FFDD00&font_colour=000000'
-    '&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff'
-)
+FILM_SUPPORT_URL = 'https://www.buymeacoffee.com/destekfilmmerkezi'
+FILM_SUPPORT_IMAGE = 'https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png'
 
 
 def film_support_button():
-    return (f'<a href="{e(FILM_SUPPORT_URL)}">'
-            f'<img src="{e(FILM_SUPPORT_IMAGE)}" alt="Film Merkezi’ne destek ol — Buy me a coffee" width="200">'
+    return (f'<a href="{e(FILM_SUPPORT_URL)}" target="_blank" rel="noopener noreferrer">'
+            f'<img src="{e(FILM_SUPPORT_IMAGE)}" alt="Buy Me a Coffee — destekfilmmerkezi" width="217" height="60">'
             '</a>')
 
 
@@ -124,7 +152,7 @@ def film():
     body = f'''<section class="page-hero"><div class="container">{crumbs([('Film Merkezi', None)])}<p class="eyebrow">Sinema evinizde</p><h1>TV’nizde keşfedin.<br><em>Kaldığınız yerden devam edin.</em></h1><p class="lead">Ortak film ve dizi araması, Listem ve izleme takibi. Film Merkezi’ni TV’nizin platformuna göre kurun; eklentileri kendiniz seçin.</p><div class="actions">{button('#platformlar', 'TV’niz için sürüm seçin', True)}{button('/film-merkezi/eklentiler/', 'Eklentileri keşfedin')}{film_support_button()}</div></div></section>
 <section class="section" id="platformlar"><div class="container"><div class="section-heading"><h2>TV’nize uygun sürüm</h2><p>Her platformun indirme ve kurulum adımları kendi rehberinde.</p></div><div class="platform-grid">'''
     for key, title, desc, req in [
-        ('android', 'Android TV & Google TV', 'TV kumandasına uygun arayüz, ortak arama ve uygulama içinden eklenti yönetimi.', 'Android 6.0 ve üzeri · APK'),
+        ('android', 'Android TV, Google TV ve telefon', 'Kumanda ve dokunmatik kullanım, ortak arama, CANLI/IPTV ve eklenti yönetimi.', 'Android 6.0 ve üzeri · APK'),
         ('tizen', 'Samsung Tizen', 'Samsung TV’nizde katalog, arama ve izleme takibi. Public WGT ile kurulum.', 'Tizen 3.0 hedefli · WGT'),
     ]:
         p = PROJECTS[key]
@@ -132,7 +160,7 @@ def film():
     body += '</div></div></section><section class="section"><div class="container"><h2>İzleme düzeniniz bir arada.</h2><div class="feature-grid">'
     body += feature('search', 'Ortak arama', 'Eklediğiniz kaynakların kataloglarında film ve dizi arayın; içerik ayrıntılarını inceleyin.')
     body += feature('book', 'Listem ve izleme takibi', 'İzlemek istediklerinizi kaydedin. Geçmişinizi ve kaldığınız yeri uygulamada takip edin.')
-    body += feature('plugin', 'Seçtiğiniz eklentiler', 'Platformunuza uygun depoları ekleyin, site paketlerini ve gerekli çözümleyicileri yönetin.')
+    body += feature('plugin', 'Seçtiğiniz eklentiler', 'Platformunuza uygun depoları ekleyin, platformunuza uygun eklentileri yönetin.')
     body += f'''</div><div class="notice">Görünen katalog ve oynatma seçenekleri, eklediğiniz depolara ve kaynakların erişilebilirliğine bağlıdır. Tizen public WGT hazır site veya önceden seçili depo içermez.</div></div></section>
 <section class="section"><div class="container"><h2>Uygulamaya yakından bakın.</h2><div class="gallery">{shot('/assets/images/android-home.png', 'Android TV · ana ekran', IMAGE_NOTES['android'])}{shot('/assets/images/tizen/anasayfa.png', 'Samsung Tizen · ana ekran', IMAGE_NOTES['tizen'])}</div></div></section>'''
     page('/film-merkezi/', 'Film Merkezi', 'Android TV, Google TV ve Samsung Tizen için Film Merkezi. İndirme, kurulum, kullanım rehberleri ve eklentiler.', body, 'projects')
@@ -141,15 +169,17 @@ def film():
 def platform(key):
     p = PROJECTS[key]
     android = key == 'android'
-    label = 'Android TV & Google TV' if android else 'Samsung Tizen'
+    label = 'Android TV, Google TV ve telefon' if android else 'Samsung Tizen'
     image = '/assets/images/android-home.png' if android else '/assets/images/tizen/anasayfa.png'
-    body = f'''<section class="page-hero split"><div class="container">{crumbs([('Film Merkezi', '/film-merkezi/'), (label, None)])}<div><p class="eyebrow">Film Merkezi · {e(label)}</p><h1>İndirin. Kurun.<br><em>Keşfetmeye başlayın.</em></h1><p class="lead">{'Android TV ve Google TV’nizde kumandayla rahat kullanım. APK’yı indirin veya Downloader ile TV’nizde kurun.' if android else 'Samsung Tizen TV’nize public WGT dosyasını kurun. İlk açılışı tamamlayıp tercih ettiğiniz eklentileri ekleyin.'}</p><div class="actions">{button(p['download'], 'APK indir' if android else 'Public WGT indir', True)}{button('#kurulum', 'Kurulum adımları')}{film_support_button() if android else ''}</div><p class="meta">Sürüm {e(p['version'])} · {'Android 6.0+ (API 23)' if android else 'Tizen 3.0 hedefli; uyumluluk modele ve kaynağa bağlıdır.'}</p></div><div class="hero-shot">{shot(image, label + ' · ana ekran', IMAGE_NOTES['android' if android else 'tizen'], True)}</div></div></section>'''
+    body = f'''<section class="page-hero split"><div class="container">{crumbs([('Film Merkezi', '/film-merkezi/'), (label, None)])}<div><p class="eyebrow">Film Merkezi · {e(label)}</p><h1>İndirin. Kurun.<br><em>Keşfetmeye başlayın.</em></h1><p class="lead">{'Android TV ve Google TV’de kumandayla, Android telefonlarda dokunmatik ekranla kullanın. APK’yı indirin veya TV’de Downloader ile kurun.' if android else 'Samsung Tizen TV’nize public WGT dosyasını kurun. İlk açılışı tamamlayıp tercih ettiğiniz eklentileri ekleyin.'}</p><div class="actions">{button(p['download'], 'APK indir' if android else 'Public WGT indir', True)}{button('#kurulum', 'Kurulum adımları')}{film_support_button() if android else ''}</div><p class="meta">Sürüm {e(p['version'])} · {'Android 6.0+ (API 23)' if android else 'Tizen 3.0 hedefli; uyumluluk modele ve kaynağa bağlıdır.'}</p></div><div class="hero-shot">{shot(image, label + ' · ana ekran', IMAGE_NOTES['android' if android else 'tizen'], True)}</div></div></section>'''
     content = '<nav class="section-nav" aria-label="Bu sayfada"><a href="#kurulum">Kurulum</a><a href="#ilk-acilis">İlk açılış</a><a href="#kullanim">Kullanım</a><a href="#guncelleme">Güncelleme</a><a href="#sorun-giderme">Sorun giderme</a></nav>'
     if android:
-        content += f'''<h2 id="kurulum">TV’ye nasıl kurulur?</h2><h3>Downloader ile kurulum</h3><ol><li>TV mağazasından <a href="https://play.google.com/store/apps/details?id=com.esaba.downloader">Downloader by AFTVnews</a> uygulamasını yükleyin.</li><li>Downloader’a <strong>8177790</strong> kodunu yazıp <strong>Go</strong> seçeneğine basın. Güncel sürüm sayfası açılır.</li><li><strong>Assets</strong> bölümünden <code>Film-Merkezi-Android-TV</code> ile başlayan <code>.apk</code> dosyasını seçin.</li><li>Android izin isterse Downloader’a uygulama yükleme izni verin. Kurulum ekranında <strong>Yükle</strong> seçeneğini onaylayın.</li></ol><h3>APK’yı aktararak kurulum</h3><p><a href="{e(p['download'])}">APK dosyasını indirin</a>, TV’nize aktarın ve dosya yöneticisinden açın. Android’in kurulum ve izin ekranlarını tamamlayın.</p><h2 id="ilk-acilis">İlk açılış ve eklentiler</h2><ol><li>Kurulum sihirbazı eklenti depolarını arar. Listeden Film Merkezi eklenti deposunu seçin.</li><li>Gösterilen yayıncıyı doğrulayın ve katalog tercihlerinizi belirleyin.</li><li><strong>Yükle</strong> seçeneğiyle seçili uyumlu paketleri kurun. Paketler doğrulandıktan sonra uygulama yeniden açılır.</li></ol><p>Depo eklemeyi atlarsanız <strong>Seçenekler → Güncelleme Merkezi</strong> üzerinden daha sonra ekleyebilirsiniz. <a href="/film-merkezi/eklentiler/#android">Android eklenti rehberine bakın.</a></p>'''
+        content += f'''<h2 id="kurulum">TV’ye nasıl kurulur?</h2><h3>Downloader ile kurulum</h3><ol><li>TV mağazasından <a href="https://play.google.com/store/apps/details?id=com.esaba.downloader">Downloader by AFTVnews</a> uygulamasını yükleyin.</li><li>Downloader’a <strong>8177790</strong> kodunu yazıp <strong>Go</strong> seçeneğine basın. Güncel sürüm sayfası açılır.</li><li><strong>Assets</strong> bölümünden <code>Film-Merkezi-Android-TV</code> ile başlayan <code>.apk</code> dosyasını seçin.</li><li>Android izin isterse Downloader’a uygulama yükleme izni verin. Kurulum ekranında <strong>Yükle</strong> seçeneğini onaylayın.</li></ol><h3>APK’yı aktararak kurulum</h3><p><a href="{e(p['download'])}">APK dosyasını indirin</a>, TV’nize aktarın ve dosya yöneticisinden açın. Android’in kurulum ve izin ekranlarını tamamlayın.</p><h2 id="ilk-acilis">İlk açılış ve eklentiler</h2><p>Önce dili ve Kumanda / Dokunmatik / Otomatik kullanım biçimini seçin. Bu tercih daha sonra Seçenekler → Kumanda → Kullanım biçimi yolundan değiştirilebilir.</p><ol><li>Kurulum sihirbazı eklenti depolarını arar. Listeden Film Merkezi eklenti deposunu seçin.</li><li>Gösterilen yayıncıyı doğrulayın ve katalog tercihlerinizi belirleyin.</li><li><strong>Yükle</strong> seçeneğiyle seçili uyumlu paketleri kurun. Paketler doğrulandıktan sonra Yeniden başlat seçeneğini kullanın.</li></ol><p>Depo eklemeyi atlarsanız <strong>Seçenekler → Güncelleme Merkezi</strong> üzerinden daha sonra ekleyebilirsiniz. <a href="/film-merkezi/eklentiler/#android">Android eklenti rehberine bakın.</a></p>'''
     else:
         content += f'''<h2 id="kurulum">Samsung TV’ye nasıl kurulur?</h2><ol><li><a href="{e(p['download'])}">Public WGT dosyasını indirin.</a> Kaynak ZIP’ini veya geliştirici test paketini seçmeyin.</li><li>TV ve kurulumu yapacağınız telefon/bilgisayar aynı yerel ağda olsun.</li><li>TV’de <strong>Apps</strong> ekranını açıp <strong>12345</strong> girerek Developer Mode’u etkinleştirin. Host IP alanına TV’ye bağlanacak cihazın yerel IP adresini yazın ve TV’yi yeniden başlatın. Modele göre farklılık varsa Apps2Samsung yönergelerini izleyin.</li><li><a href="https://github.com/Apps2Samsung/Apps2Samsung">Apps2Samsung</a> uygulamasında TV’nizi seçin. Kendi WGT dosyanızı yükleme seçeneğiyle indirdiğiniz public WGT’yi seçin.</li><li>Sertifika veya Samsung oturumu istenirse uygulamanın yönlendirmelerini tamamlayın. Kurulum bitince TV’nin Apps ekranından Film Merkezi’ni açın.</li></ol><p>Bağlantı ayrıntıları için <a href="https://github.com/Apps2Samsung/Apps2Samsung/wiki/FAQ">Apps2Samsung yardımını</a> inceleyin. Kullanım sırasında bilgisayar veya yerel sunucu gerekmez.</p><h2 id="ilk-acilis">İlk açılışı tamamlayın</h2><ol><li>Yeni çekirdek bulunursa indirme ve doğrulamanın bitmesini bekleyin; sürüm notları sonrasında <strong>Yeniden başlat</strong> seçeneğiyle devam edin.</li><li>Dili seçin ve kullanım bilgilendirmesini okuyun.</li><li>Tercih ettiğiniz depoyu ekleyin veya bu adımı atlayın. WGT hazır site ya da seçili depo içermez.</li><li>Birleştirme ve arama tercihlerinizi ayarlayın; seçtiğiniz depodan uyumlu eklentileri kurun.</li></ol><p><a href="/film-merkezi/eklentiler/#tizen">Tizen depo ve eklenti rehberiyle devam edin.</a></p>{shot('/assets/images/tizen/ilk-kurulum.png', 'Tizen · ilk kurulumda dil seçimi', IMAGE_NOTES['tizenGuide'])}'''
     content += '''<h2 id="kullanim">Nasıl kullanılır?</h2><h3>İçerik bulun</h3><p>Ana sayfa, Filmler veya Diziler bölümlerinde kumandanın yön tuşlarıyla gezinin. Arama alanına bir film ya da dizi adı yazın; sonuçlardan istediğiniz içeriği seçip ayrıntılarını açın.</p><h3>Oynatma ve takip</h3><p>İçerik ayrıntılarında sunulan kaynak ve dil seçeneklerini inceleyin. Oynatmayı başlatın; kaynağın desteklediği kalite, ses ve altyazı seçeneklerini oynatıcıdan yönetin. İzlemek istediklerinizi <strong>Listem</strong> bölümüne ekleyin; izleme geçmişi ve kaldığınız yerden devam seçeneklerini kullanın.</p><div class="notice">Her kaynak aynı dil, kalite veya altyazı seçeneklerini sunmayabilir. Kullanılabilirlik kaynak sağlayıcısına ve TV’nize bağlıdır.</div><h2 id="guncelleme">Uygulama ve eklenti güncellemeleri</h2>'''
+    if not android:
+        content += '<div class="notice">WGT 3.0.0, çekirdek 2.2.0 için gereklidir. Eski WGT 2.0.3, uyumlu son çekirdek 2.1.27 ile devam eder. Güncel kurulum paketini kullanın.</div>'
     content += '<p><strong>Güncelleme Merkezi</strong> yeni APK ve eklenti sürümlerini gösterir. APK kurulumu Android’in onay ekranında tamamlanır. Mevcut kurulumunuz eski deneme imzasını kullanıyorsa <a href="https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/blob/main/docs/android-signing-migration.md">kayıt aktarımı kılavuzunu</a> izleyin.</p>' if android else '<p><strong>Güncelleme Merkezi → Kontrol et</strong> ile çekirdek ve etkin depoların eklenti güncellemelerini denetleyin. Paketleri inceleyip yükleyin. Daha yeni WGT gerekiyorsa Güncelleme Merkezi’ndeki kurulum açıklamasını izleyin. WGT, çekirdek ve eklenti sürümleri birbirinden ayrıdır.</p>'
     content += '<h2 id="sorun-giderme">Kurulum veya kullanım takılırsa</h2>'
     faqs = [
@@ -172,7 +202,7 @@ def faq(items):
 
 def catalog():
     body = f'''<section class="page-hero"><div class="container">{crumbs([('Film Merkezi', '/film-merkezi/'), ('Eklentiler', None)])}<p class="eyebrow">Film Merkezi · eklenti kataloğu</p><h1>Kaynaklarınızı<br><em>kendiniz seçin.</em></h1><p class="lead">TV’nizin platformunu seçin, eklentileri inceleyin ve uygulamanın Güncelleme Merkezi üzerinden kurun.</p></div></section><section class="section"><div class="container"><div class="catalog-controls"><div class="tablist" role="tablist" aria-label="Eklenti platformu" hidden><button id="tab-android" role="tab" aria-selected="true" aria-controls="catalog-android" type="button">Android / Google TV</button><button id="tab-tizen" role="tab" aria-selected="false" aria-controls="catalog-tizen" tabindex="-1" type="button">Samsung Tizen</button></div><div class="search-field"><label for="addon-search">Eklenti ara</label><input id="addon-search" type="search" placeholder="Eklenti adı veya P / R kodu" autocomplete="off" aria-describedby="catalog-status"></div></div><p id="catalog-status" class="catalog-status" role="status" aria-live="polite">Platform listelerinde yayımlanmış paketleri inceleyebilirsiniz.</p>'''
-    for key, label in [('android', 'Android TV & Google TV'), ('tizen', 'Samsung Tizen')]:
+    for key, label in [('android', 'Android TV, Google TV ve telefon'), ('tizen', 'Samsung Tizen')]:
         c = DATA['catalogs'][key]
         body += f'''<section class="catalog-panel" data-catalog="{key}" id="catalog-{key}" role="tabpanel" aria-labelledby="tab-{key}"><h2>{e(label)} eklentileri</h2><p class="subtle">Yayımlanmış depo listesi · {DATE}. Paketler uyumlu sürüm koşullarına göre uygulama tarafından seçilir.</p><div class="copy-box"><label for="repo-{key}">Uygulamaya eklenecek depo adresi</label><input id="repo-{key}" readonly value="{e(c['source'])}" spellcheck="false">{f'<button class="button small" data-copy="repo-{key}" type="button">Adresi kopyala</button>'}<p role="status" aria-live="polite"></p></div><div class="actions">{button(f'#kurulum-{key}', 'Eklenti nasıl kurulur?', True, True)}{button(c['source'], 'GitHub deposu', small=True)}</div><div class="addon-grid">'''
         body = body.replace(f'<h2>{e(label)} eklentileri</h2>', f'<h2 id="{key}">{e(label)} eklentileri</h2>')
@@ -194,7 +224,7 @@ def catalog():
                 older = '<details><summary>Diğer uyumlu sürümler</summary>' + ''.join(f'<p>Sürüm {e(v["version"])}<br>{e(package_requirements(v))}</p>' for v in variants[1:]) + '</details>'
             body += f'<article class="addon-card" data-addon><span class="package-type">{package_type}</span><h3>{e(name)}</h3><p>{e(p["id"].upper())} · Sürüm {e(p["version"])}</p><p>{e(package_requirements(p))}</p>{older}</article>'
         body += '</div></section>'
-    body += '''<div class="notice">Site eklentileri katalogları sağlar; çözümleyiciler oynatma kaynaklarını işler. Gereken bağımlılıkları uygulama kurulum planına ekler. Android ve Tizen paketleri birbirinin yerine kullanılamaz. Burada listelenmesi, her kaynağın her an erişilebilir olduğunu göstermez.</div><div class="article-layout"><article class="prose"><h2 id="kurulum-android">Android’de depo ve eklenti kurma</h2><ol><li>Güncel Film Merkezi APK’sını kurup uygulamayı açın.</li><li><strong>Seçenekler → Güncelleme Merkezi → Depo ekle</strong> yolunu izleyin. Yukarıdaki Android depo adresini girin veya ilk kurulumda bulunan depoyu seçin.</li><li>Yayıncıyı doğrulayın ve istediğiniz uyumlu site eklentilerini seçin.</li><li>Kurulumu tamamlayın. Gereken çözümleyicilerle birlikte paketler doğrulanıp uygulandığında uygulama yeniden açılır.</li></ol><p><a href="/film-merkezi/android/">Android uygulama kurulumuna dönün.</a></p><h2 id="kurulum-tizen">Tizen’de depo ve eklenti kurma</h2><ol><li><strong>Seçenekler → Güncelleme Merkezi → Depolarım → Depo ekle</strong> yolunu açın.</li><li><strong>GitHub’da depo ara</strong> üzerinden <strong>Film-Merkezi</strong> arayın. Sonuçtan doğru depoyu seçin. Bulunamazsa <strong>Adresle depo ekle</strong> üzerinden yukarıdaki Tizen depo adresini girin.</li><li>Gösterilen yayıncı ve adresi inceleyip <strong>Ekle</strong> seçeneğini onaylayın.</li><li><strong>Yeni eklenti ekle</strong> ekranında site paketlerini seçip <strong>Seçilenleri yükle</strong> deyin. Gereken çözümleyiciler kurulum planına eklenir.</li><li>İndirme ve doğrulama tamamlandığında <strong>Uygula ve yeniden aç</strong> seçeneğine basın.</li></ol>'''
+    body += '''<div class="notice">Android’de her site tek P paketiyle dağıtılır; eski P/R paketleri kullanımdan kaldırılmıştır. Güncel uygulama ve P paketlerini kullanın. Tizen’de site ve çözümleyici paketleri ayrı kalır; bağımlılıkları uygulama kurulum planına ekler. Android ve Tizen paketleri birbirinin yerine kullanılamaz. Burada listelenmesi, her kaynağın her an erişilebilir olduğunu göstermez.</div><div class="article-layout"><article class="prose"><h2 id="kurulum-android">Android’de depo ve eklenti kurma</h2><ol><li>Güncel Film Merkezi APK’sını kurup uygulamayı açın.</li><li><strong>Seçenekler → Güncelleme Merkezi → Depo ekle</strong> yolunu izleyin. Yukarıdaki Android depo adresini girin veya ilk kurulumda bulunan depoyu seçin.</li><li>Yayıncıyı doğrulayın ve istediğiniz uyumlu site eklentilerini seçin.</li><li>Kurulumu tamamlayın. Güncel Android eklentileri tek P paketi olarak kurulur. İşlem tamamlanınca Yeniden başlat seçeneğini kullanın.</li></ol><p><a href="/film-merkezi/android/">Android uygulama kurulumuna dönün.</a></p><h2 id="kurulum-tizen">Tizen’de depo ve eklenti kurma</h2><ol><li><strong>Seçenekler → Güncelleme Merkezi → Depolarım → Depo ekle</strong> yolunu açın.</li><li><strong>GitHub’da depo ara</strong> üzerinden <strong>Film-Merkezi</strong> arayın. Sonuçtan doğru depoyu seçin. Bulunamazsa <strong>Adresle depo ekle</strong> üzerinden yukarıdaki Tizen depo adresini girin.</li><li>Gösterilen yayıncı ve adresi inceleyip <strong>Ekle</strong> seçeneğini onaylayın.</li><li><strong>Yeni eklenti ekle</strong> ekranında site paketlerini seçip <strong>Seçilenleri yükle</strong> deyin. Gereken çözümleyiciler kurulum planına eklenir.</li><li>İndirme ve doğrulama tamamlandığında <strong>Uygula ve yeniden aç</strong> seçeneğine basın.</li></ol>'''
     body += '<div class="gallery">' + shot('/assets/images/tizen/guncelleme-merkezi.png', 'Tizen · Güncelleme Merkezi', IMAGE_NOTES['tizenGuide']) + shot('/assets/images/tizen/depo-arama.png', 'Tizen · depo arama', 'Görsel önceki 2.0.0 arayüzünden; güncel işlem adları metinde belirtilmiştir.') + '</div>'
     body += '''<h2 id="eklenti-guncelleme">Güncelleme ve uyumluluk</h2><p>Güncelleme Merkezi’nden güncellemeleri kontrol edin. Daha yeni uygulama veya çekirdek gerektiren bir paket varsa önce gereken güncellemeyi tamamlayın. Bir platformdaki P/R kodunu diğer platformun paket kimliği olarak kullanmayın.</p></article><aside class="sidebar"><h2>İlk kez mi kuruyorsunuz?</h2><a href="/film-merkezi/android/">Android TV kurulumu</a><a href="/film-merkezi/tizen/">Samsung Tizen kurulumu</a><a href="/destek/">Yardım ve sorun giderme</a></aside></div></div></section>'''
     page('/film-merkezi/eklentiler/', 'Film Merkezi eklentileri', 'Android ve Tizen için Film Merkezi eklenti kataloğu. Depo adresleri, arama, uyumluluk ve adım adım kurulum.', body, 'projects')
@@ -253,7 +283,7 @@ def pdf_documents():
 def guides():
     body = f'<section class="page-hero"><div class="container">{crumbs([("Rehberler", None)])}<p class="eyebrow">Adım adım</p><h1>İlk adımdan<br><em>günlük kullanıma.</em></h1><p class="lead">Uygulamanızı seçin. İndirme, kurulum ve kullanım adımlarını kendi hızınızda takip edin.</p></div></section><section class="section"><div class="container"><div class="guide-grid">'
     for kind, title, desc, url in [
-        ('tv', 'Android TV & Google TV', 'Downloader kodu, APK kurulumu, ilk açılış ve güncellemeler.', '/film-merkezi/android/'),
+        ('tv', 'Android TV, Google TV ve telefon', 'Downloader kodu, APK kurulumu, ilk açılış ve güncellemeler.', '/film-merkezi/android/'),
         ('tv', 'Samsung Tizen', 'Public WGT, Apps2Samsung ile kurulum ve ilk açılış.', '/film-merkezi/tizen/'),
         ('plugin', 'Film Merkezi eklentileri', 'Platform seçimi, depo ekleme, eklenti kurulumu ve uyumluluk.', '/film-merkezi/eklentiler/'),
         ('file', 'PDF Otomasyon kurulumu', 'Windows kurulum dosyası, gereksinimler ve ilk işlem.', '/pdf-otomasyon/#kurulum'),
