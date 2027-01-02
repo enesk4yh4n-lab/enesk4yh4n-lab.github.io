@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-30T10:07:08.054521+00:00",
+  "checkedAt": "2027-01-02T12:09:50.837546+00:00",
   "projects": {
     "android": {
       "repo": "Film-Merkezi-AndroidTV-GoogleTV",
-      "version": "2.1.0",
-      "download": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/download/v2.1.0/Film-Merkezi-Android-TV-2.1.0.apk",
-      "filename": "Film-Merkezi-Android-TV-2.1.0.apk",
-      "release": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/tag/v2.1.0",
+      "version": "2.1.3",
+      "download": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/download/v2.1.3/Film-Merkezi-Android-TV-2.1.3.apk",
+      "filename": "Film-Merkezi-Android-TV-2.1.3.apk",
+      "release": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/tag/v2.1.3",
       "releases": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases",
       "source": "https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV"
     },
@@ -27,6 +27,15 @@
       "release": "https://github.com/enesk4yh4n-lab/PDF-Otomasyon/releases/tag/v1.19.0",
       "releases": "https://github.com/enesk4yh4n-lab/PDF-Otomasyon/releases",
       "source": "https://github.com/enesk4yh4n-lab/PDF-Otomasyon"
+    },
+    "xml": {
+      "repo": "XMLtoEXCEL",
+      "version": "1.2.0",
+      "download": "https://github.com/enesk4yh4n-lab/XMLtoEXCEL/releases/download/v1.2.0/XMLtoExcel.exe",
+      "filename": "XMLtoExcel.exe",
+      "release": "https://github.com/enesk4yh4n-lab/XMLtoEXCEL/releases/tag/v1.2.0",
+      "releases": "https://github.com/enesk4yh4n-lab/XMLtoEXCEL/releases",
+      "source": "https://github.com/enesk4yh4n-lab/XMLtoEXCEL"
     }
   },
   "catalogs": {
@@ -145,17 +154,8 @@
     "tizen": {
       "source": "https://github.com/enesk4yh4n-lab/Film-Merkezi-Eklentiler",
       "index": "https://raw.githubusercontent.com/enesk4yh4n-lab/Film-Merkezi-Eklentiler/main/filmmerkezi-repository.json",
-      "revision": 314,
+      "revision": 318,
       "packages": [
-        {
-          "id": "r002",
-          "name": "R002",
-          "type": "resolver",
-          "version": "3.0.0",
-          "minAppVersion": "3.0.0",
-          "minCoreVersion": "2.2.0",
-          "description": "Public watch-asset resolver for P002"
-        },
         {
           "id": "r003",
           "name": "R003",
@@ -409,33 +409,6 @@
           "description": "Active player and HLS media adapter"
         },
         {
-          "id": "r011",
-          "name": "R011",
-          "type": "resolver",
-          "version": "3.0.1",
-          "minAppVersion": "3.0.0",
-          "minCoreVersion": "2.2.0",
-          "description": "Package-owned media and subtitle adapter"
-        },
-        {
-          "id": "r020",
-          "name": "R020",
-          "type": "resolver",
-          "version": "3.0.1",
-          "minAppVersion": "3.0.0",
-          "minCoreVersion": "2.4.1",
-          "description": "Playback source resolver"
-        },
-        {
-          "id": "l001",
-          "name": "L001",
-          "type": "resolver",
-          "version": "3.0.2",
-          "minAppVersion": "3.0.0",
-          "minCoreVersion": "2.3.1",
-          "description": "Public live HLS player data resolver for C001"
-        },
-        {
           "id": "c001",
           "name": "C001",
           "type": "site",
@@ -452,6 +425,42 @@
           "minAppVersion": "3.0.0",
           "minCoreVersion": "2.4.0",
           "description": "Catalog, search, genuine detail and episodes"
+        },
+        {
+          "id": "r002",
+          "name": "R002",
+          "type": "resolver",
+          "version": "3.0.1",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Public watch-asset resolver for P002"
+        },
+        {
+          "id": "r011",
+          "name": "R011",
+          "type": "resolver",
+          "version": "3.0.2",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.2.0",
+          "description": "Package-owned media and subtitle adapter"
+        },
+        {
+          "id": "r020",
+          "name": "R020",
+          "type": "resolver",
+          "version": "3.0.2",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.4.1",
+          "description": "Playback source resolver"
+        },
+        {
+          "id": "l001",
+          "name": "L001",
+          "type": "resolver",
+          "version": "3.0.3",
+          "minAppVersion": "3.0.0",
+          "minCoreVersion": "2.3.1",
+          "description": "Public live HLS player data resolver for C001"
         }
       ]
     }

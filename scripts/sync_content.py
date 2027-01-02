@@ -20,6 +20,7 @@ def main():
         ('android', 'Film-Merkezi-AndroidTV-GoogleTV', '.apk'),
         ('tizen', 'TizenTV-Film-Merkezi', '-public.wgt'),
         ('pdf', 'PDF-Otomasyon', '.exe'),
+        ('xml', 'XMLtoEXCEL', '.exe'),
     ]:
         release = get(f'https://api.github.com/repos/{OWNER}/{repo}/releases/latest')
         asset = next(a for a in release['assets'] if a['name'].endswith(suffix))

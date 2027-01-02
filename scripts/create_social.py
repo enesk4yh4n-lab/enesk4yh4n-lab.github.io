@@ -14,7 +14,7 @@ draw.text((148, 68), 'enesk4yh4n-lab', font=ImageFont.truetype(bold, 29), fill='
 draw.text((66, 190), 'Uygulamalar', font=ImageFont.truetype(bold, 68), fill='#172239')
 draw.text((66, 280), 've projeler.', font=ImageFont.truetype(bold, 68), fill='#2458da')
 draw.line((66, 418, 1134, 418), fill='#e0e6ef', width=2)
-draw.text((66, 460), 'Film Merkezi  ·  PDF Otomasyon', font=ImageFont.truetype(bold, 31), fill='#172239')
+draw.text((66, 460), 'Film Merkezi  ·  PDF Otomasyon  ·  XMLtoEXCEL', font=ImageFont.truetype(bold, 31), fill='#172239')
 draw.text((66, 516), 'Uygulamalar, indirmeler ve adım adım rehberler.', font=ImageFont.truetype(regular, 27), fill='#526076')
 image.save(ROOT / 'assets/social.png', optimize=True)
 print('Created assets/social.png (1200 × 630).')

@@ -1,6 +1,6 @@
 # enesk4yh4n-lab
 
-Film Merkezi (Android TV/Google TV ve Samsung Tizen) ile PDF Otomasyon için Türkçe tanıtım ve rehber sitesi.
+Film Merkezi (Android TV/Google TV ve Samsung Tizen), PDF Otomasyon ve XMLtoEXCEL için Türkçe tanıtım ve rehber sitesi.
 
 Hedef: **https://enesk4yh4n-lab.github.io/**. Yayın deposu: `enesk4yh4n-lab/enesk4yh4n-lab.github.io`.
 

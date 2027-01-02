@@ -60,7 +60,7 @@ def header(active):
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="/" aria-label="enesk4yh4n-lab ana sayfa"><span class="brand-mark" aria-hidden="true">ek.</span><span>enesk4yh4n<span style="color:var(--muted)">-lab</span></span></a>
 <button class="menu-toggle" data-menu aria-expanded="false" aria-controls="main-nav">Menü</button>
-<nav class="main-nav" id="main-nav" aria-label="Ana gezinme">{nav('/', 'Ana Sayfa', 'home')}{nav('/film-merkezi/', 'Film Merkezi', 'film')}{nav('/pdf-otomasyon/', 'PDF Otomasyon', 'pdf')}{nav('/hakkinda/', 'Hakkında', 'about')}{nav('/destek/', 'Destek', 'support')}<a class="nav-github" href="{GITHUB}">GitHub</a></nav>
+<nav class="main-nav" id="main-nav" aria-label="Ana gezinme">{nav('/', 'Ana Sayfa', 'home')}{nav('/film-merkezi/', 'Film Merkezi', 'film')}{nav('/pdf-otomasyon/', 'PDF Otomasyon', 'pdf')}{nav('/xmltoexcel/', 'XMLtoEXCEL', 'xml')}{nav('/hakkinda/', 'Hakkında', 'about')}{nav('/destek/', 'Destek', 'support')}<a class="nav-github" href="{GITHUB}">GitHub</a></nav>
 </div></header>'''
 
 
@@ -78,6 +78,9 @@ def page(path, title, description, body, active='', noindex=False):
     elif path.startswith('/pdf-otomasyon/'):
         active = 'pdf'
         links = [('/pdf-otomasyon/', 'Tanıtım ve indirme'), ('/pdf-otomasyon/#kurulum', 'Kurulum'), ('/pdf-otomasyon/kilavuz/', 'Kullanım kılavuzu'), ('/destek/#pdf', 'Yardım')]
+    elif path.startswith('/xmltoexcel/'):
+        active = 'xml'
+        links = [('/xmltoexcel/', 'Tanıtım ve indirme'), ('/xmltoexcel/#kurulum', 'Kurulum'), ('/xmltoexcel/#kullanim', 'Kullanım kılavuzu'), ('/xmltoexcel/#raporlar', 'Raporlar'), ('/destek/#xml', 'Yardım')]
     else:
         links = []
     if links:
@@ -91,11 +94,11 @@ def page(path, title, description, body, active='', noindex=False):
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | enesk4yh4n-lab</title><meta name="description" content="{e(description)}">
 <meta name="theme-color" content="#f8f9fc"><link rel="canonical" href="{BASE}{path}">
-<meta property="og:title" content="{e(title)} | enesk4yh4n-lab"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/assets/social.png"><meta property="og:image:alt" content="enesk4yh4n-lab — Film Merkezi ve PDF Otomasyon"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{e(title)} | enesk4yh4n-lab"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/assets/social.png"><meta property="og:image:alt" content="enesk4yh4n-lab — Film Merkezi, PDF Otomasyon ve XMLtoEXCEL"><meta name="twitter:card" content="summary_large_image">
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 </head><body>{header(active)}{project_nav}<main id="content">{body}</main>{support_footer}
-<footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="/">enesk4yh4n-lab</a><p>Projeler, indirmeler ve kullanım rehberleri.</p><p>© {CHECKED.year} enesk4yh4n-lab</p></div><nav class="footer-links" aria-label="Alt gezinme"><a href="/film-merkezi/">Film Merkezi</a><a href="/pdf-otomasyon/">PDF Otomasyon</a><a href="/destek/">Destek</a><a href="/gizlilik/">Gizlilik</a><a href="{GITHUB}">GitHub</a></nav></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="/">enesk4yh4n-lab</a><p>Projeler, indirmeler ve kullanım rehberleri.</p><p>© {CHECKED.year} enesk4yh4n-lab</p></div><nav class="footer-links" aria-label="Alt gezinme"><a href="/film-merkezi/">Film Merkezi</a><a href="/pdf-otomasyon/">PDF Otomasyon</a><a href="/xmltoexcel/">XMLtoEXCEL</a><a href="/destek/">Destek</a><a href="/gizlilik/">Gizlilik</a><a href="{GITHUB}">GitHub</a></nav></div></footer>
 <dialog id="lightbox" class="lightbox" aria-label="Ekran görüntüsü"><button type="button" autofocus>Kapat</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
 </body></html>'''
     destination.write_text(text, encoding='utf-8')
@@ -113,9 +116,10 @@ def home_downloads():
         ('android', 'Film Merkezi', 'Android TV, Google TV ve telefon', '/film-merkezi/android/'),
         ('tizen', 'Film Merkezi', 'Samsung Tizen TV', '/film-merkezi/tizen/'),
         ('pdf', 'PDF Otomasyon', 'Windows 10 / 11 · 64 bit', '/pdf-otomasyon/'),
+        ('xml', 'XMLtoEXCEL', 'Windows · 64 bit', '/xmltoexcel/'),
     ]:
         project = PROJECTS[key]
-        label = {'android': 'Android için indir', 'tizen': 'Tizen için indir', 'pdf': 'Windows için indir'}[key]
+        label = {'android': 'Android için indir', 'tizen': 'Tizen için indir', 'pdf': 'Windows için indir', 'xml': 'Windows için indir'}[key]
         cards += f'<article class="download-card"><p class="eyebrow">{platform}</p><h3>{title}</h3><p class="meta">Sürüm {e(project["version"])} · {e(Path(project["filename"]).suffix.upper().lstrip("."))}</p>{button(project["download"], label, True)}<a class="text-link" href="{url}#kurulum">Kurulum kılavuzu</a><a class="coffee-link" href="{e(FILM_SUPPORT_URL)}" aria-label="{e(title)} için destek ol — Buy Me a Coffee">☕ Buy Me a Coffee</a></article>'
     return '<section class="section quick-downloads"><div class="container"><div class="section-heading"><h2>Uygulamanızı indirin</h2><p>Cihazınıza uygun sürümü seçin.</p></div><div class="download-grid">' + cards + '</div></div></section>'
 
@@ -135,7 +139,8 @@ def home():
         body += f'<a class="guide-card" href="{url}">{icon(kind)}<h3>{title}</h3><p>{text}</p></a>'
     body += '''</div></div></section><section class="section"><div class="container"><div class="about-strip"><div><p class="eyebrow">enesk4yh4n-lab</p><h2>Fikirden uygulamaya.<br>Birlikte, adım adım.</h2></div><div><p>Bu sayfa, geliştirdiğimiz uygulamaların ortak buluşma noktası. Projeleri tanımak, kurulumunu yapmak ve kullanırken yardım almak için buradasınız.</p><a class="text-link" href="/hakkinda/">Projelerin arkasında</a><span aria-hidden="true"> · </span><a class="text-link" href="/destek/">Bir sorunuz mu var?</a></div></div></div></section>'''
     body = body.replace('<section class="section" id="projeler">', home_downloads() + '<section class="section" id="projeler">', 1)
-    page('/', 'Uygulamalar & projeler', 'Film Merkezi ve PDF Otomasyon: uygulamalar, indirme bağlantıları, ekran görüntüleri ve adım adım kurulum rehberleri.', body, 'projects')
+    body = body.replace('</div><p class="screenshot-note">', xml_project_card() + '</div><p class="screenshot-note">', 1)
+    page('/', 'Uygulamalar & projeler', 'Film Merkezi, PDF Otomasyon ve XMLtoEXCEL: uygulamalar, indirme bağlantıları, ekran görüntüleri ve adım adım kurulum rehberleri.', body, 'projects')
 
 
 FILM_SUPPORT_URL = 'https://www.buymeacoffee.com/destekfilmmerkezi'
@@ -288,6 +293,7 @@ def guides():
         ('plugin', 'Film Merkezi eklentileri', 'Platform seçimi, depo ekleme, eklenti kurulumu ve uyumluluk.', '/film-merkezi/eklentiler/'),
         ('file', 'PDF Otomasyon kurulumu', 'Windows kurulum dosyası, gereksinimler ve ilk işlem.', '/pdf-otomasyon/#kurulum'),
         ('book', 'PDF Otomasyon kullanımı', 'Yeniden adlandırma, bölme, birleştirme, profiller ve kısayollar.', '/pdf-otomasyon/kilavuz/'),
+        ('file', 'XMLtoEXCEL kullanımı', 'XML klasörü seçimi, filtreler, Excel ve CSV raporları.', '/xmltoexcel/#kullanim'),
         ('search', 'Yardım ve sorun giderme', 'Sık sorulan sorular ve projelere göre destek bağlantıları.', '/destek/'),
     ]:
         body += f'<a class="guide-card" href="{url}">{icon(kind)}<h2 style="font-size:1.2rem">{title}</h2><p>{desc}</p></a>'
@@ -295,13 +301,13 @@ def guides():
 
 
 def about():
-    body = f'''<section class="page-hero"><div class="container">{crumbs([('Hakkında', None)])}<p class="eyebrow">enesk4yh4n-lab</p><h1>İhtiyaçtan doğan<br><em>projeler.</em></h1><p class="lead">TV’de içerik keşfetmekten bilgisayarda belgeleri düzenlemeye: geliştirdiğimiz uygulamaları tek yerde topluyoruz.</p></div></section><section class="section"><div class="container article-layout"><article class="prose"><h2>Bu sitede neler var?</h2><p>Film Merkezi ve PDF Otomasyon’un tanıtımlarını, uygulamalardan alınmış ekran görüntülerini, yayımlanmış indirmelerini ve kullanım rehberlerini burada bulabilirsiniz.</p><p><strong>Film Merkezi</strong>, Android TV/Google TV ve Samsung Tizen için katalog ve oynatma uygulamasıdır. <strong>PDF Otomasyon</strong>, Windows’ta tekrar eden PDF işlemlerini düzenlemeyi amaçlar.</p><h2>Geri bildirimle gelişir.</h2><p>Bir sorunla karşılaşırsanız ilgili projenin destek bağlantısını kullanabilirsiniz. Uygulama sürümü ve sorunu tekrar etme adımları, geri bildiriminizi anlamayı kolaylaştırır.</p><div class="actions">{button('/#projeler', 'Projeleri keşfedin', True)}{button('/destek/', 'Geri bildirim paylaşın')}</div><h2>Kaynaklar ve lisanslar</h2><p>Her projenin kullanım ve lisans koşulları kendi deposunda veya lisans sayfasında yer alır. Sitedeki tüm uygulamaların aynı lisansa sahip olduğu varsayılmamalıdır.</p><p><a href="{GITHUB}">GitHub projelerini inceleyin</a> · <a href="/pdf-otomasyon/lisans/">PDF Otomasyon lisansı</a></p></article><aside class="sidebar"><h2>Hızlı bağlantılar</h2><a href="/film-merkezi/">Film Merkezi</a><a href="/pdf-otomasyon/">PDF Otomasyon</a><a href="/rehberler/">Rehberler</a></aside></div></section>'''
+    body = f'''<section class="page-hero"><div class="container">{crumbs([('Hakkında', None)])}<p class="eyebrow">enesk4yh4n-lab</p><h1>İhtiyaçtan doğan<br><em>projeler.</em></h1><p class="lead">TV’de içerik keşfetmekten bilgisayarda belgeleri düzenlemeye: geliştirdiğimiz uygulamaları tek yerde topluyoruz.</p></div></section><section class="section"><div class="container article-layout"><article class="prose"><h2>Bu sitede neler var?</h2><p>Film Merkezi, PDF Otomasyon ve XMLtoEXCEL’in tanıtımlarını, uygulamalardan alınmış ekran görüntülerini, yayımlanmış indirmelerini ve kullanım rehberlerini burada bulabilirsiniz.</p><p><strong>Film Merkezi</strong>, Android TV/Google TV ve Samsung Tizen için katalog ve oynatma uygulamasıdır. <strong>PDF Otomasyon</strong>, Windows’ta tekrar eden PDF işlemlerini düzenlemeyi amaçlar. <strong>XMLtoEXCEL</strong>, e-Fatura ve e-İrsaliye XML dosyalarını Excel raporlarına dönüştürür.</p><h2>Geri bildirimle gelişir.</h2><p>Bir sorunla karşılaşırsanız ilgili projenin destek bağlantısını kullanabilirsiniz. Uygulama sürümü ve sorunu tekrar etme adımları, geri bildiriminizi anlamayı kolaylaştırır.</p><div class="actions">{button('/#projeler', 'Projeleri keşfedin', True)}{button('/destek/', 'Geri bildirim paylaşın')}</div><h2>Kaynaklar ve lisanslar</h2><p>Her projenin kullanım ve lisans koşulları kendi deposunda veya lisans sayfasında yer alır. Sitedeki tüm uygulamaların aynı lisansa sahip olduğu varsayılmamalıdır.</p><p><a href="{GITHUB}">GitHub projelerini inceleyin</a> · <a href="/pdf-otomasyon/lisans/">PDF Otomasyon lisansı</a></p></article><aside class="sidebar"><h2>Hızlı bağlantılar</h2><a href="/film-merkezi/">Film Merkezi</a><a href="/pdf-otomasyon/">PDF Otomasyon</a><a href="/rehberler/">Rehberler</a></aside></div></section>'''
     page('/hakkinda/', 'Hakkında', 'enesk4yh4n-lab projeleri: Film Merkezi ve PDF Otomasyon hakkında.', body, 'about')
 
 
 def support():
     body = f'''<section class="page-hero"><div class="container">{crumbs([('Destek', None)])}<p class="eyebrow">Yardım &amp; geri bildirim</p><h1>Birlikte<br><em>çözelim.</em></h1><p class="lead">Önce kısa yanıtları inceleyin. Sorun devam ederse ilgili projenin GitHub sayfasından bildirebilirsiniz.</p></div></section><section class="section"><div class="container"><div class="support-grid">'''
-    for key, label, ident in [('android', 'Film Merkezi · Android', 'android'), ('tizen', 'Film Merkezi · Tizen', 'tizen'), ('pdf', 'PDF Otomasyon', 'pdf')]:
+    for key, label, ident in [('android', 'Film Merkezi · Android', 'android'), ('tizen', 'Film Merkezi · Tizen', 'tizen'), ('pdf', 'PDF Otomasyon', 'pdf'), ('xml', 'XMLtoEXCEL', 'xml')]:
         p = PROJECTS[key]
         body += f'<article class="feature" id="{ident}"><h2 style="font-size:1.25rem">{label}</h2><p>Kurulum ve kullanım için rehbere bakın; hata veya öneriler için proje sayfasını kullanın.</p><a href="{e(p["source"])}/issues">Sorun bildir / öneri paylaş</a><br><a href="{e(p["releases"])}">Sürümler ve yenilikler</a></article>'
     body += '''</div><div class="prose"><h2>Sık sorulan sorular</h2>'''
@@ -322,6 +328,20 @@ def privacy():
     page('/gizlilik/', 'Site gizliliği', 'enesk4yh4n-lab proje sitesi için gizlilik ve dış bağlantı bilgileri.', body)
 
 
+def xml_project_card():
+    return '<article class="project-card"><div class="xml-preview"><img src="/assets/images/xmltoexcel-icon.png" alt="" width="110" height="110"><span>XML to EXCEL</span><p>e-Fatura · e-İrsaliye · Excel / CSV</p></div><div class="project-info"><div class="project-top"><img class="app-icon" src="/assets/images/xmltoexcel-icon.png" alt="" width="48" height="48"><h3>XMLtoEXCEL</h3></div><p>GİB UBL biçimindeki fatura ve irsaliyeleri önizleyin, filtreleyin ve seçtiğiniz sütunlarla Excel raporlarına dönüştürün.</p><div class="tags"><span class="tag">Windows 64 bit</span><span class="tag">Excel / CSV</span></div><div class="actions">' + button('/xmltoexcel/', 'Projeyi keşfet', True) + button('/xmltoexcel/#kullanim', 'Kullanım kılavuzu') + '</div></div></article>'
+
+
+def xml_page():
+    project = PROJECTS['xml']
+    body = f'''<section class="page-hero"><div class="container">{crumbs([('XMLtoEXCEL', None)])}<p class="eyebrow">Windows için XML raporlama</p><h1>XML belgeleriniz,<br><em>Excel raporlarınız.</em></h1><p class="lead">GİB UBL biçimindeki e-Fatura ve e-İrsaliye dosyalarını önizleyin, filtreleyin ve Excel raporlarına dönüştürün. Belge türü otomatik algılanır.</p><div class="actions">{button(project['download'], 'Windows için indir', True)}{button('#kullanim', 'Kullanım kılavuzu')}</div><p class="meta">Sürüm {e(project['version'])} · Windows 64 bit · EXE · Python kurulumu gerekmez</p></div></section><section class="section"><div class="container"><div class="feature-grid">'''
+    body += feature('search', 'Önce inceleyin', 'Dosya ve satır önizlemesiyle verileri kontrol edin; arama ve tarih filtrelerini uygulayın.')
+    body += feature('file', 'Raporunuzu seçin', 'Rapora girecek sütunları belirleyin. Excel raporu veya CSV tablosu oluşturun.')
+    body += feature('book', 'Ayrıntılar ve özetler', 'Fatura, gün, müşteri, ürün veya araç bazındaki raporlarla belgelerinizi inceleyin.')
+    body += f'''</div></div></section><section class="section"><div class="container article-layout"><article class="prose"><h2 id="kurulum">İndirme ve kurulum</h2><ol><li><a href="{e(project['download'])}">XMLtoExcel.exe dosyasını indirin.</a></li><li>Dosyayı yazma izniniz olan bir klasöre kaydedin.</li><li>Çift tıklayarak uygulamayı açın. Ayrı bir Python kurulumu gerekmez.</li></ol><h2 id="kullanim">Nasıl kullanılır?</h2><ol><li><strong>XML Klasörü → Gözat</strong> ile belge klasörünü seçin. Gerekiyorsa <strong>Alt klasörleri de tara</strong> seçeneğini açın.</li><li><strong>Tara</strong> düğmesine basın. Önizleme listesinden istemediğiniz dosyaların işaretini kaldırın; arama veya tarih filtresi uygulayın.</li><li><strong>Çıktı</strong> bölümünden Excel dosyasının konumunu seçin. <strong>Sütunlar</strong> ile raporda yer alacak alanları belirleyin.</li><li>Var olan raporu güncellemek için <strong>Mevcut dosyaya ekle</strong>, yeni dönem raporu için <strong>Tarihli yeni dosya</strong> seçeneğini kullanın.</li><li><strong>Excel’e Aktar</strong> düğmesine basın; işlem bitince <strong>Aç</strong> ile raporu açın. Düz metin tablo için <strong>CSV Aktar</strong> seçeneğini kullanın.</li></ol><h3>Fatura ve irsaliye aynı klasördeyse</h3><p><strong>Dosya → Her İki Belge Türünü Aktar</strong> komutunu seçip hedef klasörü gösterin. Faturalar için <code>faturalar.xlsx</code>, irsaliyeler için <code>sevkiyatlar.xlsx</code> oluşturulur. Arama ve tarih filtreleri iki rapora da uygulanır; önizlemedeki dosya işaretleri tek tür aktarımında geçerlidir.</p><h2 id="raporlar">Raporlarda neler var?</h2><h3>e-Fatura</h3><p>Ürün, miktar, birim fiyat, tutar, KDV ve stopaj (tevkifat); fatura, gün, müşteri ve ürün bazında özetler.</p><h3>e-İrsaliye</h3><p>Ürün, sevk tarihi, araç plakası, teslim bilgileri ve kg cinsinden ağırlık; gün, araç ve ürün bazında özetler. Kilogram, ton ve gram kg’a çevrilir; diğer veya eksik birimler kg toplamına alınmaz.</p><div class="notice">Fatura Özeti’ndeki Fark, XML’deki Belge Ödenecek tutarından aktarılan kalemlerin Satır Toplamı çıkarılarak hesaplanır. Ek bedel, indirim veya filtrelenen kalemler nedeniyle bu tutarlar farklı olabilir.</div><h2 id="yardim">Uyarılar ve güncelleme</h2><p>Okuma sorunlarını ve veri uyarılarını <strong>Uyarılar ve Hatalar</strong> panelinde veya rapordaki <strong>Hatalı XML</strong> sayfasında inceleyin.</p><p><strong>Yardım → Güncellemeleri Denetle</strong> ile kararlı sürümü sorgulayın. Yeni sürüm varsa onayınızla GitHub sürüm sayfası açılır. Uygulamayı kapatıp yeni EXE dosyasıyla değiştirin.</p><p>XML okuma ve rapor oluşturma bilgisayarınızda yapılır. Güncelleme kontrolünde GitHub’dan sürüm bilgisi sorgulanır.</p></article><aside class="sidebar"><h2>XMLtoEXCEL</h2><a href="{e(project['release'])}">Sürüm notları</a><a href="{e(project['source'])}">Proje sayfası</a><a href="{e(project['source'])}/issues">Sorun bildir</a><p>Destek talebine gerçek fatura, irsaliye veya kişisel bilgi içeren görüntüler eklemeyin.</p><p>Yayın bilgileri {DATE} tarihinde kontrol edildi.</p></aside></div></section>'''
+    page('/xmltoexcel/', 'XMLtoEXCEL · XML’den Excel’e', 'e-Fatura ve e-İrsaliye XML dosyalarını Windows’ta Excel ve CSV raporlarına dönüştürün. İndirme, kurulum ve kullanım kılavuzu.', body, 'xml')
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
@@ -332,6 +352,7 @@ def main():
     catalog()
     pdf()
     pdf_documents()
+    xml_page()
     guides()
     about()
     support()
